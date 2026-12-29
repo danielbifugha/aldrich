@@ -219,6 +219,7 @@ body {
 }
 h1 { margin: 8px 0 14px; font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.15; }
 h2 { margin: 0 0 8px; color: #0b203e; font-size: 1.8rem; }
+.team-member-name { margin: 0 0 8px; color: #0b203e; font-size: 1.8rem; }
 h3 { color: #0b203e; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 .slideshow-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
@@ -326,6 +327,16 @@ h3 { color: #0b203e; }
   margin-bottom: 14px;
   border-radius: 8px;
   object-fit: cover;
+}
+.team-portrait {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: 360px;
+  margin: 0 auto 14px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center 25%;
 }
 .photo-card {
   margin: 0 0 16px;
