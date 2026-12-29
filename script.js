@@ -1,4 +1,8 @@
 (function () {
+  document.querySelectorAll("[data-current-year]").forEach((year) => {
+    year.textContent = String(new Date().getFullYear());
+  });
+
   const revealItems = document.querySelectorAll("main .card, main .photo-card, main .section-head");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
