@@ -345,6 +345,30 @@ h3 { color: #0b203e; }
   color: #52606d;
   font-size: .9rem;
 }
+.gallery-card { margin: 0 0 16px; }
+.gallery-card .gallery-photo {
+  height: 220px;
+  margin-bottom: 0;
+  background: #f4f6f8;
+  object-fit: contain;
+}
+.gallery-photo-link { display: block; }
+.gallery-card figcaption {
+  padding-top: 12px;
+  color: #0b203e;
+  font-weight: 700;
+}
+.career-status-card { border-top: 4px solid #f3ba1a; }
+.career-email { font-size: 1.1rem; font-weight: 800; overflow-wrap: anywhere; }
+.career-consent { margin-top: 20px; color: #52606d; font-size: .9rem; }
+.career-recruitment-note {
+  padding: 20px;
+  border-left: 4px solid #f3ba1a;
+  border-radius: 8px;
+  background: #fff;
+  color: #0b203e;
+}
+.career-recruitment-note p { margin-bottom: 0; }
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(18px);
