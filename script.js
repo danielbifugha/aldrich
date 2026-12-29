@@ -155,18 +155,45 @@
 
   const form = document.getElementById("inquiry-form");
   const formStatus = document.getElementById("form-status");
-  form?.addEventListener("submit", (event) => {
+  form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const subject = encodeURIComponent("Project Inquiry: " + data.get("scope"));
-    const body = encodeURIComponent(
-      "Name/Organization: " + data.get("name") +
-      "\nEmail: " + data.get("email") +
-      "\n\nProject Details:\n" + data.get("details")
-    );
-    formStatus.textContent = "Preparing your email inquiry...";
-    window.location.href =
-      "mailto:Info@aldrichconstructionltd.com?subject=" + subject + "&body=" + body;
+    const formData = new FormData(form);
+    const accessKey = formData.get("access_key");
+    if (!accessKey || accessKey === "YOUR_ACCESS_KEY_HERE") {
+      formStatus.textContent = "Form setup is incomplete. Add your Web3Forms Access Key in contact.html.";
+      return;
+    }
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    formStatus.textContent = "Sending your project inquiry...";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(Object.fromEntries(formData.entries()))
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        formStatus.textContent = result.message || "Web3Forms could not accept your inquiry. Please try again.";
+        return;
+      }
+
+      formStatus.textContent = result.message || "Your project inquiry has been sent.";
+      form.reset();
+    } catch (error) {
+      console.error("Web3Forms submission failed:", error);
+      formStatus.textContent = "Could not connect to Web3Forms. Please try again or email Info@aldrichconstructionltd.com.";
+    } finally {
+      submitButton.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
   });
 })();

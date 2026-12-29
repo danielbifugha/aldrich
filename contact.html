@@ -17,11 +17,14 @@
 <section class="hero hero-compact"><div class="container"><div class="eyebrow">Project Inquiries</div><h1>Start a Conversation About Your Project</h1></div></section>
 <section class="section"><div class="container my_row">
   <article class="my_col_md_6"><div class="card">
-    <form class="inquiry-form" id="inquiry-form" novalidate>
+    <form class="inquiry-form" id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="1fe13a97-79c5-4e92-888d-bef09a439968">
+      <input type="hidden" name="subject" value="New Project Inquiry - Aldrich Construction Limited">
+      <input type="hidden" name="from_name" value="Aldrich Construction Website">
       <div class="field"><label for="client-name">Full Name / Organization</label><input id="client-name" name="name" type="text" required></div>
       <div class="field"><label for="client-email">Email Address</label><input id="client-email" name="email" type="email" required></div>
       <div class="field"><label for="scope">Project Scope</label><select id="scope" name="scope"><option value="Road Construction and Civil Works">Road Construction and Civil Works</option><option value="Building and Foundation Works">Building and Foundation Works</option><option value="Structural Steel and MEP">Structural Steel and MEP</option><option value="Material Supply and Supervision">Material Supply and Supervision</option></select></div>
-      <div class="field"><label for="details">Project Location and Summary</label><textarea id="details" name="details" rows="5" required></textarea></div>
+      <div class="field"><label for="details">Project Location and Summary</label><textarea id="details" name="message" rows="5" required></textarea></div>
       <button type="submit" class="btn btn-navy">Send Project Inquiry</button>
       <div class="form-status" id="form-status" role="status"></div>
     </form>
