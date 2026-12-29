@@ -134,10 +134,10 @@
   document.getElementById("copy-phone")?.addEventListener("click", async () => {
     const status = document.getElementById("copy-status");
     try {
-      await navigator.clipboard.writeText("+2347080908013");
-      status.textContent = "Phone number copied.";
+      await navigator.clipboard.writeText("+2348164807308");
+      status.textContent = "WhatsApp number copied.";
     } catch {
-      status.textContent = "Copy manually: +234 708 090 8013";
+      status.textContent = "Copy manually: +234 816 480 7308";
     }
   });
 
